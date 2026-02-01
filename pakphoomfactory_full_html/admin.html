@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <title>Admin - PakphoomFactory</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    body{ background:#f3f5f7; }
+    .sidebar{ position:sticky; top:12px; }
+    .nav-pills .nav-link.active{ background:var(--pf-green); }
+    .dt-buttons{ display:flex; gap:.5rem; flex-wrap:wrap; }
+    .form-label{ font-weight:600; }
+  </style>
+</head>
+<body>
+
+<div class="container py-4">
+  <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+    <div class="d-flex align-items-center gap-2">
+      <img src="assets/img/logo.svg" alt="logo" style="height:40px;border-radius:10px;">
+      <div>
+        <div class="fw-bold">PakphoomFactory • Admin Panel</div>
+        <div class="small text-muted">จัดการสินค้า/หมวด/ลูกค้า/ออเดอร์ (เก็บในเครื่อง: localStorage)</div>
+      </div>
+    </div>
+    <div class="d-flex gap-2">
+      <a class="btn btn-outline-success btn-sm" href="index.html" target="_blank">เปิดหน้าร้าน</a>
+      <button class="btn btn-outline-danger btn-sm" onclick="ADM.logout()">ออกจากระบบ</button>
+    </div>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="adminLogin" class="row justify-content-center">
+    <div class="col-md-5 col-lg-4">
+      <div class="card shadow-sm">
+        <div class="card-header fw-bold">เข้าสู่ระบบผู้ดูแล</div>
+        <div class="card-body">
+          <form onsubmit="event.preventDefault(); ADM.login();">
+            <div class="mb-3">
+              <label class="form-label">ชื่อผู้ใช้</label>
+              <input type="text" class="form-control" id="adminUser" placeholder="admin" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">รหัสผ่าน</label>
+              <input type="password" class="form-control" id="adminPass" placeholder="admin123" required>
+            </div>
+            <button class="btn btn-success w-100" type="submit">เข้าสู่ระบบ</button>
+            <div class="small text-muted mt-2">
+              ตัวอย่างเดโม: <code>admin</code> / <code>admin123</code>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div id="adminApp" class="d-none">
+    <div class="row g-3">
+      <!-- sidebar -->
+      <div class="col-lg-3">
+        <div class="card shadow-sm sidebar">
+          <div class="card-body">
+            <div class="fw-bold mb-2">เมนู</div>
+            <div class="nav flex-column nav-pills gap-1" role="tablist">
+              <button class="nav-link active text-start" data-bs-toggle="pill" data-bs-target="#tabProducts" type="button">1) จัดการสินค้า</button>
+              <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#tabCategories" type="button">2) จัดการประเภทสินค้า</button>
+              <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#tabCustomers" type="button">3) จัดการลูกค้า</button>
+              <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#tabOrders" type="button">4) จัดการออเดอร์</button>
+              <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#tabSettings" type="button">ตั้งค่า/ยูทิลิตี้</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- content -->
+      <div class="col-lg-9">
+        <div class="tab-content">
+          <!-- PRODUCTS -->
+          <div class="tab-pane fade show active" id="tabProducts">
+            <div class="card shadow-sm">
+              <div class="card-header d-flex justify-content-between align-items-center">
+                <div class="fw-bold">จัดการสินค้า</div>
+                <button class="btn btn-success btn-sm" onclick="ADM.openProductModal()">+ เพิ่มสินค้า</button>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table id="productTable" class="display table table-striped align-middle" style="width:100%">
+                    <thead>
+                      <tr>
+                        <th>ID</th><th>ชื่อสินค้า</th><th>หมวด</th><th>SKU</th><th>ราคา</th><th>สต็อก</th><th>แนะนำ</th><th>จัดการ</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CATEGORIES -->
+          <div class="tab-pane fade" id="tabCategories">
+            <div class="card shadow-sm">
+              <div class="card-header d-flex justify-content-between align-items-center">
+                <div class="fw-bold">จัดการประเภทสินค้า</div>
+                <button class="btn btn-success btn-sm" onclick="ADM.openCategoryModal()">+ เพิ่มประเภท</button>
+              </div>
+              <div class="card-body">
+                <table id="catTable" class="display table table-striped align-middle" style="width:100%">
+                  <thead><tr><th>ID</th><th>ชื่อประเภท</th><th>slug</th><th>จัดการ</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- CUSTOMERS -->
+          <div class="tab-pane fade" id="tabCustomers">
+            <div class="card shadow-sm">
+              <div class="card-header fw-bold">จัดการลูกค้า</div>
+              <div class="card-body">
+                <p class="small text-muted mb-2">ดึงจากบัญชีที่ลูกค้าสมัครในหน้าร้าน (pf_account) และ/หรือจากออเดอร์</p>
+                <table id="custTable" class="display table table-striped align-middle" style="width:100%">
+                  <thead><tr><th>ID</th><th>ชื่อ</th><th>อีเมล</th><th>เบอร์โทร</th><th>ที่อยู่</th><th>จัดการ</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ORDERS -->
+          <div class="tab-pane fade" id="tabOrders">
+            <div class="card shadow-sm">
+              <div class="card-header fw-bold">จัดการออเดอร์</div>
+              <div class="card-body">
+                <table id="orderTable" class="display table table-striped align-middle" style="width:100%">
+                  <thead>
+                    <tr>
+                      <th>เลขที่</th><th>วันที่</th><th>ลูกค้า</th><th>ยอดรวม</th>
+                      <th>ชำระเงิน</th><th>จัดส่ง</th><th>ที่อยู่จัดส่ง</th><th>จัดการ</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+
+                <div class="alert alert-info mt-3 mb-0">
+                  ทิป: ลองสั่งซื้อจากหน้าร้านก่อน แล้วกลับมาหน้าหลังร้าน จะเห็นออเดอร์เข้าอัตโนมัติ
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SETTINGS -->
+          <div class="tab-pane fade" id="tabSettings">
+            <div class="card shadow-sm">
+              <div class="card-header fw-bold">ตั้งค่า/ยูทิลิตี้</div>
+              <div class="card-body">
+                <div class="d-flex flex-wrap gap-2">
+                  <button class="btn btn-outline-success" onclick="ADM.seedDemo()">รีเซ็ตสินค้า/หมวด (เดโม)</button>
+                  <button class="btn btn-outline-danger" onclick="ADM.clearOrders()">ล้างออเดอร์ทั้งหมด</button>
+                  <button class="btn btn-outline-danger" onclick="ADM.clearCustomers()">ล้างลูกค้า (เดโม)</button>
+                </div>
+                <hr>
+                <div class="small text-muted">
+                  <div>• ข้อมูลจัดเก็บใน <code>localStorage</code> เหมาะสำหรับส่งงาน/เดโมใน ReadyIDC หรือ Localhost</div>
+                  <div>• ถ้าต้อง “ใช้จริง” แบบฐานข้อมูล (PHP+MySQL) บอกได้ เดี๋ยวผมแปลงต่อให้เป็น CRUD จริง</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- tab-content -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal fade" id="productModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="productModalTitle">เพิ่มสินค้า</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="productForm" onsubmit="event.preventDefault(); ADM.saveProduct();">
+          <input type="hidden" id="pf_id">
+          <div class="row g-3">
+            <div class="col-md-8">
+              <label class="form-label">ชื่อสินค้า</label>
+              <input type="text" class="form-control" id="pf_name" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">SKU</label>
+              <input type="text" class="form-control" id="pf_sku" placeholder="เช่น F-161616">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">หมวดสินค้า</label>
+              <select class="form-select" id="pf_category" required></select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">ราคา (บาท)</label>
+              <input type="number" class="form-control" id="pf_price" min="0" step="1" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">สต็อก</label>
+              <input type="number" class="form-control" id="pf_stock" min="0" step="1" value="0" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label">รายละเอียดสินค้า</label>
+              <textarea class="form-control" id="pf_desc" rows="3" required></textarea>
+            </div>
+            <div class="col-12">
+              <label class="form-label">รูปสินค้า (หลายรูปได้) — วาง URL คั่นด้วยบรรทัดใหม่</label>
+              <textarea class="form-control" id="pf_images" rows="3" placeholder="https://...jpg&#10;https://...jpg"></textarea>
+              <div class="small text-muted mt-1">* ถ้าไม่ใส่ ระบบจะใส่รูปเดโมให้เอง</div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="pf_featured">
+                <label class="form-check-label" for="pf_featured">แสดงเป็นสินค้าแนะนำ</label>
+              </div>
+            </div>
+            <div class="col-md-6 text-end">
+              <button class="btn btn-success">บันทึก</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORY MODAL -->
+<div class="modal fade" id="categoryModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="categoryModalTitle">เพิ่มประเภทสินค้า</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="event.preventDefault(); ADM.saveCategory();">
+          <input type="hidden" id="cf_id">
+          <div class="mb-2">
+            <label class="form-label">ชื่อประเภท</label>
+            <input type="text" class="form-control" id="cf_name" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">slug (อัตโนมัติแก้ได้)</label>
+            <input type="text" class="form-control" id="cf_slug" required>
+          </div>
+          <div class="text-end">
+            <button class="btn btn-success">บันทึก</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER DETAIL MODAL -->
+<div class="modal fade" id="orderModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="orderModalTitle">รายละเอียดออเดอร์</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="orderModalBody"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

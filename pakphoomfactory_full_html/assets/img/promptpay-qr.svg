@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="520" viewBox="0 0 520 520">
+<rect width="520" height="520" rx="18" fill="#ffffff"/>
+<rect x="30" y="30" width="460" height="460" rx="12" fill="#f3f4f6" stroke="#d1d5db"/>
+<g fill="#111827" opacity="0.9">
+  <rect x="60" y="60" width="120" height="120"/>
+  <rect x="340" y="60" width="120" height="120"/>
+  <rect x="60" y="340" width="120" height="120"/>
+</g>
+<g fill="#f3f4f6">
+  <rect x="80" y="80" width="80" height="80"/>
+  <rect x="360" y="80" width="80" height="80"/>
+  <rect x="80" y="360" width="80" height="80"/>
+</g>
+<g fill="#111827" opacity="0.85">
+  <rect x="220" y="220" width="20" height="20"/>
+  <rect x="260" y="220" width="20" height="20"/>
+  <rect x="300" y="220" width="20" height="20"/>
+  <rect x="220" y="260" width="20" height="20"/>
+  <rect x="260" y="260" width="20" height="20"/>
+  <rect x="300" y="260" width="20" height="20"/>
+  <rect x="220" y="300" width="20" height="20"/>
+  <rect x="260" y="300" width="20" height="20"/>
+  <rect x="300" y="300" width="20" height="20"/>
+</g>
+<text x="260" y="495" text-anchor="middle" font-family="Arial" font-size="18" fill="#111827">PromptPay (ตัวอย่าง)</text>
+</svg>
